@@ -1,5 +1,5 @@
 {
-  description = "swift-truss dev shell";
+  description = "swift-fondix dev shell";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
@@ -28,34 +28,29 @@
                 mkdir -p $out/lib/pkgconfig
                 llvm-pkg-config --llvm-config=${llvm22.dev}/bin/llvm-config > $out/lib/pkgconfig/llvm.pc
               '';
-          swiftToolchain = pkgs.symlinkJoin {
-            name = "swift-toolchain";
-            paths = [
-              pkgs.swift
-              pkgs.clang-tools
-            ];
-          };
         in
         {
-          devShells.default = pkgs.mkShell {
-            packages = with pkgs; [
-              llvm22
-              llvm22.dev
-              llvmPackages_22.libllvm
-              pkg-config
-              llvmPc
-              clang-tools
-              clang
-              swift
-              swiftpm
-              sourcekit-lsp
-              swiftformat
-            ];
-            shellHook = ''
-              export LLVM_CONFIG="${pkgs.llvmPackages_22.llvm}/bin/llvm-config"
-              export SOURCEKIT_TOOLCHAIN_PATH="${swiftToolchain}"
-            '';
-          };
+          devShells.default =
+            pkgs.mkShell.override
+              {
+                stdenv = pkgs.clangStdenv;
+              }
+              {
+                packages = with pkgs; [
+                  llvm22
+                  llvm22.dev
+                  llvmPackages_22.libllvm
+                  pkg-config
+                  llvmPc
+                  clang-tools
+                  clang
+                  swift-toolchain
+                  swiftformat
+                ];
+                shellHook = ''
+                  export LLVM_CONFIG="${pkgs.llvmPackages_22.llvm}/bin/llvm-config"
+                '';
+              };
         }
       )
     );

@@ -4,7 +4,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "swift-truss",
+    name: "swift-fondix",
     dependencies: [
         .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.0.0"),
         .package(url: "https://github.com/davecom/SwiftGraph.git", from: "4.0.0"),
@@ -15,137 +15,137 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "TrussCore",
+            name: "FondixCore",
             dependencies: [
                 .product(name: "SwiftBetterDiagnostic", package: "swift-better-diagnostic"),
                 .product(name: "SwiftAbstract", package: "swift-abstract"),
             ]
         ),
         .target(
-            name: "TrussSyntax",
-            dependencies: ["TrussCore"]
+            name: "FondixSyntax",
+            dependencies: ["FondixCore"]
         ),
         .target(
-            name: "TrussSemantics",
-            dependencies: ["TrussCore"]
+            name: "FondixSemantics",
+            dependencies: ["FondixCore"]
         ),
         .target(
-            name: "TrussOperator",
+            name: "FondixOperator",
             dependencies: [
-                "TrussCore",
+                "FondixCore",
                 .product(name: "SwiftGraph", package: "SwiftGraph"),
                 .product(name: "SwiftBetterDiagnostic", package: "swift-better-diagnostic"),
             ]
         ),
         .target(
-            name: "TrussProof",
-            dependencies: ["TrussCore"]
+            name: "FondixProof",
+            dependencies: ["FondixCore"]
         ),
         .target(
-            name: "TrussTIRGen",
-            dependencies: ["TrussCore"]
+            name: "FondixFIRGen",
+            dependencies: ["FondixCore"]
         ),
         .target(
-            name: "TrussTIRPass",
-            dependencies: ["TrussCore"]
+            name: "FondixFIRPass",
+            dependencies: ["FondixCore"]
         ),
         .target(
-            name: "TrussCodeGen",
+            name: "FondixCodeGen",
             dependencies: [
-                "TrussCore",
+                "FondixCore",
                 .product(name: "LLVMSwiftBinding", package: "llvm-swift-binding"),
             ]
         ),
         .target(
-            name: "TrussPackageManager",
+            name: "FondixPackageManager",
             dependencies: [
-                "TrussCore", "TrussDriver",
+                "FondixCore", "FondixDriver",
                 .product(name: "SwiftGraph", package: "SwiftGraph"),
             ]
         ),
         .target(
-            name: "TrussDriver",
+            name: "FondixDriver",
             dependencies: [
-                "TrussSyntax", "TrussSemantics", "TrussOperator", "TrussTIRGen", "TrussTIRPass",
-                "TrussCodeGen",
+                "FondixSyntax", "FondixSemantics", "FondixOperator", "FondixFIRGen", "FondixFIRPass",
+                "FondixCodeGen",
                 .product(name: "LLVMSwiftBinding", package: "llvm-swift-binding"),
                 .product(name: "SwiftBetterDiagnostic", package: "swift-better-diagnostic"),
             ]
         ),
         .executableTarget(
-            name: "TrussExample",
-            dependencies: ["TrussDriver"]
+            name: "FondixExample",
+            dependencies: ["FondixDriver"]
         ),
         .executableTarget(
-            name: "truss",
+            name: "fondix",
             dependencies: [
-                "TrussPackageManager",
-                "TrussDriver",
+                "FondixPackageManager",
+                "FondixDriver",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ]
         ),
         .executableTarget(
-            name: "trussc",
+            name: "fondixc",
             dependencies: [
-                "TrussDriver",
-                "TrussPackageManager",
+                "FondixDriver",
+                "FondixPackageManager",
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
             ]
         ),
         .testTarget(
-            name: "TrussSyntaxTests",
+            name: "FondixSyntaxTests",
             dependencies: [
-                "TrussSyntax", "TrussCore",
+                "FondixSyntax", "FondixCore",
                 .product(name: "SwiftBetterDiagnostic", package: "swift-better-diagnostic"),
             ]
         ),
         .testTarget(
-            name: "TrussCoreTests",
+            name: "FondixCoreTests",
             dependencies: [
-                "TrussCore", "TrussSyntax", "TrussSemantics", "TrussOperator",
+                "FondixCore", "FondixSyntax", "FondixSemantics", "FondixOperator",
                 .product(name: "SwiftBetterDiagnostic", package: "swift-better-diagnostic"),
             ]
         ),
         .testTarget(
-            name: "TrussSemanticTests",
+            name: "FondixSemanticTests",
             dependencies: [
-                "TrussOperator", "TrussSemantics", "TrussSyntax", "TrussCore",
+                "FondixOperator", "FondixSemantics", "FondixSyntax", "FondixCore",
                 .product(name: "SwiftBetterDiagnostic", package: "swift-better-diagnostic"),
             ]
         ),
         .testTarget(
-            name: "TrussOperatorTests",
+            name: "FondixOperatorTests",
             dependencies: [
-                "TrussOperator", "TrussSyntax", "TrussCore", "TrussSemantics",
+                "FondixOperator", "FondixSyntax", "FondixCore", "FondixSemantics",
                 .product(name: "SwiftBetterDiagnostic", package: "swift-better-diagnostic"),
             ]
         ),
         .testTarget(
-            name: "TrussDriverTests",
-            dependencies: ["truss", "TrussDriver"]
+            name: "FondixDriverTests",
+            dependencies: ["fondix", "FondixDriver"]
         ),
         .testTarget(
-            name: "TrussPackageManagerTests",
-            dependencies: ["TrussPackageManager", "TrussDriver", "TrussCore"]
+            name: "FondixPackageManagerTests",
+            dependencies: ["FondixPackageManager", "FondixDriver", "FondixCore"]
         ),
         .testTarget(
-            name: "TrussTIRGenTests",
+            name: "FondixFIRGenTests",
             dependencies: [
-                "TrussTIRGen", "TrussSyntax", "TrussSemantics", "TrussOperator", "TrussCore",
+                "FondixFIRGen", "FondixSyntax", "FondixSemantics", "FondixOperator", "FondixCore",
                 .product(name: "SwiftBetterDiagnostic", package: "swift-better-diagnostic"),
             ]
         ),
         .testTarget(
-            name: "TrussCodeGenTests",
+            name: "FondixCodeGenTests",
             dependencies: [
-                "TrussDriver", "TrussCodeGen", "TrussTIRGen", "TrussCore",
+                "FondixDriver", "FondixCodeGen", "FondixFIRGen", "FondixCore",
             ]
         ),
         .testTarget(
-            name: "TrussTIRPassTests",
+            name: "FondixFIRPassTests",
             dependencies: [
-                "TrussTIRPass", "TrussTIRGen", "TrussSyntax", "TrussSemantics", "TrussOperator",
-                "TrussCore",
+                "FondixFIRPass", "FondixFIRGen", "FondixSyntax", "FondixSemantics", "FondixOperator",
+                "FondixCore",
                 .product(name: "SwiftBetterDiagnostic", package: "swift-better-diagnostic"),
             ]
         ),
